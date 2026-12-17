@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Axel Nacion Mollena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow-orb orb-red-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-red-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      <span>AXEL<span class="red-accent">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="active">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container portfolio-container">
+    <section class="portfolio-header">
+      <h1 class="page-title">My <span class="red-accent">Activities</span></h1>
+      <p class="portfolio-subtitle">
+        My school activities and projects in Information Technology.
+      </p>
+
+      <div class="upload-card">
+        <h2>Add Your Activity</h2>
+        <p class="upload-desc">
+          Select one activity file or an entire activity folder. Your added activities will appear below and remain saved in this browser.
+        </p>
+        <div class="upload-actions">
+          <label class="btn-upload-primary">
+            + Add File(s)
+            <input type="file" id="addFilesInput" multiple hidden />
+          </label>
+          <label class="btn-upload-outline">
+            + Add Folder
+            <input type="file" id="addFolderInput" webkitdirectory directory multiple hidden />
+          </label>
+        </div>
+        <p class="upload-tip">
+          Tip: For a website activity, choose the whole folder so its HTML, CSS, JavaScript, and images are included.
+        </p>
+      </div>
+    </section>
+
+    <section class="activities-section">
+      <h2 class="section-heading">My Added Activities</h2>
+      <div id="addedActivitiesGrid" class="activities-grid"></div>
+      <p id="emptyAddedMsg" class="empty-msg">
+        No added activities yet. Use Add File(s) or Add Folder above.
+      </p>
+    </section>
+
+    <section class="activities-section">
+      <h2 class="section-heading">School Activities</h2>
+      <div class="activities-grid" id="schoolActivitiesGrid"></div>
+    </section>
+  </main>
+
+  <div id="codeModal" class="code-modal" aria-hidden="true">
+    <div class="code-modal-dialog">
+      <div class="code-modal-header">
+        <h3 id="codeModalTitle">Activity Code</h3>
+        <button type="button" id="closeCodeModal" class="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <pre class="code-preview"><code id="codeModalContent">Loading...</code></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Axel Nacion Mollena. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
